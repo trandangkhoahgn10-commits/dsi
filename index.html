@@ -1,1 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tram Phat Truc Tuyen</title>
+</head>
+<body bgcolor="#111111" text="#ffffff" link="#00ffcc" vlink="#00cc99" style="font-family: sans-serif; text-align: center; padding: 10px;">
+    <h3>TRAM KET NOI YOUTUBE TRUC TUYEN</h3>
+    
+    <p>Dan link hoac ma ID video YouTube (vi du: dQw4w9WgXcQ):</p>
+    <input type="text" id="vidId" value="dQw4w9WgXcQ" style="padding: 6px; width: 220px;">
+    <button onclick="doiVideo()" style="padding: 6px 12px; cursor: pointer;">PHAT NGAY</button>
+    <br><br>
 
+    <iframe id="player" width="320" height="240" src="" frameborder="0" allowfullscreen></iframe>
+
+    <hr style="border-color: #333; margin: 20px 0;">
+    <h4>CONG CU CHUYEN DOI TRUC TUYEN</h4>
+    <p><a id="linkNhac" href="#" target="_blank">Doi dinh dang am thanh sang WAV</a></p>
+    <p><a id="linkAnh" href="#" target="_blank">Cat video MP4 thanh chuoi anh JPG</a></p>
+
+    <script>
+        var ytDomain = "https://youtube.com";
+        var ytPath = "/embed/";
+        var wavDomain = "https://online-convert.com";
+        var wavPath = "/convert-to-wav";
+        var jpgDomain = "https://ezgif.com";
+        var jpgPath = "/video-to-jpg";
+
+        document.getElementById("player").src = ytDomain + ytPath + "dQw4w9WgXcQ";
+        document.getElementById("linkNhac").href = wavDomain + wavPath;
+        document.getElementById("linkAnh").href = jpgDomain + jpgPath;
+
+        function doiVideo() {
+            var input = document.getElementById("vidId").value.trim();
+            var id = input;
+            if (input.indexOf("v=") !== -1) {
+                var phanSau = input.split("v=");
+                id = phanSau[1].substring(0, 11);
+            } else if (input.indexOf("youtu.be/") !== -1) {
+                var phanSauNgan = input.split("youtu.be/");
+                id = phanSauNgan[1].substring(0, 11);
+            }
+            document.getElementById("player").src = ytDomain + ytPath + id;
+        }
+    </script>
+</body>
+</html>
